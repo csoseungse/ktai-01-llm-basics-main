@@ -5,5 +5,6 @@ message = raw_message.strip()
 # not message는 내용이 없는 문자열인지 확인하는 조건입니다.
 if not message:
     print("문의 본문을 입력하세요.")
-else:
+    exit(1)
+
     print("보낼 문의:", message)

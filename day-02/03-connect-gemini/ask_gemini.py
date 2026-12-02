@@ -4,8 +4,8 @@
 from gemini_api import call_gemini
 
 # 학생은 이 두 문자열부터 바꿉니다. 실제 요청 한 건이 발생합니다.
-QUESTION = "이번 달 요금이 지난달보다 많이 나왔어요."
-INSTRUCTION = "고객이 먼저 확인할 항목 한 가지를 한국어로 안내하세요."
+QUESTION = "서울 맛집 알려줘."
+INSTRUCTION = "너는 서울 전문가야."
 if not QUESTION.strip():
     raise SystemExit("QUESTION에 가상 고객 문의를 적어 주세요.")
 prompt = f"{INSTRUCTION}\n문의: {QUESTION}"
