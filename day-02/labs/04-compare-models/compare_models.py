@@ -1,48 +1,81 @@
-# json은 Python 기본 기능입니다. 비교 결과를 JSON 파일로 저장합니다.
-import json
-# os는 환경 변수에 설정한 모델 ID를 읽습니다. 키는 저장하지 않습니다.
-import os
+Read skill `python-fact-grounded-coding`
+Completed with input: {"skill":"python-fact-grounded-coding"}
 
-# 준비 코드: 실행 위치와 관계없이 01 교과 최상위의 .env를 읽습니다.
-# python-dotenv는 requirements.txt로 설치합니다. 기본 데모는 설치 없이도 볼 수 있습니다.
-from pathlib import Path as _EnvPath
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    pass
-else:
-    # 이전 터미널 값보다 학생이 .env에 저장한 값을 우선합니다.
-    load_dotenv(_EnvPath(__file__).resolve().parents[3] / ".env", override=True, encoding="utf-8-sig")
+저장소의 두 API 파일이 각각 어떤 역할을 하는지 확인한 뒤, 현재 코드에 맞춰 연결 흐름과 실행 방법을 설명하겠습니다.
 
-from pathlib import Path
-# perf_counter는 요청 전후의 경과 시간을 초 단위로 잽니다.
-from time import perf_counter
+Read 
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\ktai-01-llm-basics-main\\workshop\\api.py"
+}
 
-ROOT = Path(__file__).resolve().parents[3]
-# 같은 폴더의 api.py에서 OpenAI 연결 함수를 가져옵니다.
-from api import call_model
-# 같은 폴더의 gemini_api.py에서 Gemini 연결 함수를 가져옵니다.
-from gemini_api import call_gemini
+Read 
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\ktai-01-llm-basics-main\\workshop\\gemini_api.py"
+}
 
-QUESTION = "이번 달 요금이 지난달보다 많이 나왔어요."
-INSTRUCTION = "고객이 먼저 확인할 항목 한 가지를 한국어로 안내하세요."
-# 두 제공사에 같은 문자열을 보냅니다. 실행 한 번에 각 API를 한 번씩 요청합니다.
-prompt = f"{INSTRUCTION}\n문의: {QUESTION}"
-if not QUESTION.strip():
-    raise SystemExit("문의가 비어 있습니다.")
-results = []
-for provider, variable, call in [("OpenAI", "OPENAI_MODEL", call_model), ("Gemini", "GEMINI_MODEL", call_gemini)]:
-    start = perf_counter()
-    row = {"provider": provider, "model": os.environ.get(variable, ""), "prompt": prompt}
-    try:
-        row.update(status="answered", answer=call(prompt))
-    except SystemExit as error:
-        # 한쪽이 실패해도 다른 쪽 결과를 남깁니다. 키는 기록하지 않습니다.
-        row.update(status="error", error=str(error))
-    row["seconds"] = round(perf_counter() - start, 3)
-    results.append(row)
-    print(provider, row["status"], row.get("answer", row.get("error")))
-path = ROOT / "outputs/day-02-provider-comparison.json"
-path.parent.mkdir(exist_ok=True)
-path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-print("저장 위치:", path)
+Read 
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\ktai-01-llm-basics-main\\requirements.txt"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\ktai-01-llm-basics-main\\workshop\\ask_gemini.py"
+}
+
+"Read" failed
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\day-02\\04-compare-answers\\README.md"
+}
+Tool execution failed: Path does not exist
+
+"Read" failed
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\day-02\\03-connect-gemini\\README.md"
+}
+Tool execution failed: Path does not exist
+
+"Read" failed
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\workshop\\gpt_chat.py"
+}
+Tool execution failed: Path does not exist
+
+"Search" failed
+Tool execution failed: Search paths do not exist: C:\Users\EZ\Downloads\ktai-01-llm-basics-main\workshop, C:\Users\EZ\Downloads\ktai-01-llm-basics-main\day-02
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\ktai-01-llm-basics-main\\day-02\\04-compare-answers\\README.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\ktai-01-llm-basics-main\\day-02\\03-connect-gemini\\README.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\ktai-01-llm-basics-main\\workshop\\gpt_chat.py"
+}
+
+Search for `call_model|call_gemini|OPENAI_MODEL|GEMINI_MODEL`
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\EZ\\Downloads\\ktai-01-llm-basics-main\\ktai-01-llm-basics-main\\day-02\\labs\\04-compare-models\\compare_models.py"
+}
+
+Search for `\.env|GEMINI_API_KEY|OPENAI_API_KEY`
+
+OpenAI의 `api.py`와 Gemini의 `gemini_api.py`를 한 파일에서 불러와 **같은 프롬프트를 각각 전달**하면 두 답변을 비교할 수 있습니다. 이 저장소에는 이미 그 예제가 `compare_models.py`에 있습니다. 각각 `call_model()`과 `call_gemini()`를 호출하고, 결과도 JSON 파일로 저장합니다.
+
+실행은 저장소 최상위 폴더에서 하세요.
+
+```powershell
+.\.venv\Scripts\python.exe day-02\labs\04-compare-models\compare_models.py
+```
+
+먼저 최상위 `.env`에 두 서비스의 키와 모델 ID를 설정하고, `requirements.txt`의 라이브러리가 설치되어 있어야 합니다. 실행할 때마다 두 API에 각각 요청이 발생할 수 있으니 가상 질문을 사용하세요. 키는 코드에 직접 넣거나 공유하지 마세요.
+
+`workshop` 폴더의 `api.py`와 `gemini_api.py`를 직접 쓸 경우에도 두 함수의 사용법은 같습니다. 다만 두 파일의 `.env` 경로 설정이 저장소 최상위가 아니라 그 상위 폴더를 가리키므로, 최상위 `.env`를 쓰려면 두 파일에서 `parents[2]`를 `parents[1]`로 바꿔야 합니다.
