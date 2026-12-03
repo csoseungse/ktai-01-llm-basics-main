@@ -5,7 +5,7 @@ from local_api import call_local
 # 이번에는 내 컴퓨터에서 실행 중인 모델로 질문합니다. API 키는 필요 없습니다.
 MODEL = "qwen2.5:0.5b"
 QUESTION = "군산 맛집알려줘."
-INSTRUCTION = "너의 가이드야 한국어로 안내하세요."
+INSTRUCTION = "너는 가이드야 한국어로 안내하세요."
 if not QUESTION.strip():
     raise SystemExit("QUESTION에 사용자의 질문을 적어 주세요.")
 prompt = f"{INSTRUCTION}\n문의: {QUESTION}"

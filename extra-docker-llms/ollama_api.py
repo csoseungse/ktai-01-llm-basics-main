@@ -13,7 +13,7 @@ def ask_ollama(model, question):
     # 모델 이름과 문의를 JSON에 담습니다. stream=False는 답변을 한 번에 받는 설정입니다.
     payload = {
         "model": model,
-        "prompt": f"고객이 먼저 확인할 항목 한 가지를 한국어로 안내하세요.\n문의: {question}",
+        "prompt": question,
         "stream": False,
         "options": {"num_predict": 256},
     }
